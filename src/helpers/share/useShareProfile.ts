@@ -1,0 +1,34 @@
+import { useCallback } from 'react'
+import { Share, Platform } from 'react-native'
+import type { User } from '~/data/types'
+import { showToast } from '~/interface/toast/helpers'
+import { showError } from '~/interface/dialogs/actions'
+
+export function useShareProfile() {
+  const shareProfile = useCallback(async (user: User, publicProfileUrl: string) => {
+    try {
+      if (Platform.OS === 'web') {
+        // Web: copy to clipboard
+        await navigator.clipboard.writeText(publicProfileUrl)
+        showToast('Profile link copied to clipboard!', { type: 'success' })
+      } else {
+        // Native: use share sheet
+        await Share.share({
+          message: `Check out @${user.username || user.name} on our app!`,
+          url: publicProfileUrl,
+        })
+      }
+
+      // Analytics event removed - 'profile_shared' not in event types
+      // analytics.track('profile_shared', {
+      //   targetUserId: user.id,
+      //   platform: Platform.OS,
+      // })
+    } catch (error) {
+      console.error('Error sharing profile:', error)
+      showError(error, 'Share Profile')
+    }
+  }, [])
+
+  return { shareProfile }
+}
