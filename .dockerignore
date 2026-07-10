@@ -1,0 +1,27 @@
+# note we want dist
+
+.docker
+node_modules
+ios
+android
+.git
+.sst
+.expo
+**/tmp-data
+**/tmp
+src/test
+src/tauri
+docs
+tests
+*.md
+*.test.*
+*.spec.*
+.env*
+.gitignore
+.prettierrc
+.eslintrc
+docker-compose.yml
+vitest.config.ts
+tsconfig.tsbuildinfo
+src/database/migrate-dist.js
+src/database/migrations
