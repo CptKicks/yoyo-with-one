@@ -1,0 +1,12 @@
+{
+  "name": "@take-out/docs",
+  "version": "0.4.1-1775539666978",
+  "description": "Documentation files for Takeout starter kit",
+  "type": "module",
+  "files": [
+    "*.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

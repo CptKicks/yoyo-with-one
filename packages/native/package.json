@@ -1,0 +1,17 @@
+{
+  "name": "@take-out/native",
+  "version": "0.4.1-1775539666978",
+  "type": "module",
+  "exports": {
+    "./setup-crypto": {
+      "react-native": "./src/setup-crypto.native.ts",
+      "default": "./src/setup-crypto.ts"
+    }
+  },
+  "peerDependencies": {
+    "expo-crypto": "*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
