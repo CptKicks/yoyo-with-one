@@ -1,0 +1,20 @@
+import { test, expect, type Page } from '@playwright/test'
+
+const BASE_URL = 'http://localhost:8262'
+
+test.describe('Basic Integration Tests', () => {
+  let page: Page
+
+  test.beforeAll(async ({ browser }) => {
+    page = await browser.newPage()
+  })
+
+  test.afterAll(async () => {
+    await page.close()
+  })
+
+  test('server should be running on port 8262', async () => {
+    const response = await page.goto(BASE_URL, { waitUntil: 'networkidle' })
+    expect(response?.status()).toBe(200)
+  })
+})
